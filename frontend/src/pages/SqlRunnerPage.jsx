@@ -102,7 +102,7 @@ function SqlRunnerPage() {
               </div>
 
               <textarea
-                className={`w-full rounded-[1.25rem] border border-slate-800 bg-[#101319] px-5 py-5 font-mono text-[0.94rem] leading-7 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition duration-150 ease-in-out focus:border-sky-400 focus:ring-4 focus:ring-sky-100 ${editorHeightClass}`}
+                className={`w-full rounded-[1.25rem] border border-slate-800 bg-[#101319] px-5 py-5 font-mono text-[1.02rem] font-semibold leading-8 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition duration-150 ease-in-out focus:border-sky-400 focus:ring-4 focus:ring-sky-100 ${editorHeightClass}`}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />

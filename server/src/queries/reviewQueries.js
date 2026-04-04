@@ -21,6 +21,11 @@ export const reviewQueries = {
       rr.round_notes AS "roundNotes",
       TO_CHAR(rr.created_date, 'YYYY-MM-DD HH24:MI') AS "createdDate",
       (
+        SELECT ROUND(AVG(rv.confidence_score), 2)
+        FROM REVIEW_VOTE rv
+        WHERE rv.round_id = rr.round_id
+      ) AS "roundConfidence",
+      (
         SELECT COUNT(*)
         FROM REVIEW_VOTE rv
         WHERE rv.round_id = rr.round_id
@@ -55,7 +60,12 @@ export const reviewQueries = {
       round_number AS "roundNumber",
       round_status AS "roundStatus",
       round_notes AS "roundNotes",
-      TO_CHAR(created_date, 'YYYY-MM-DD HH24:MI') AS "createdDate"
+      TO_CHAR(created_date, 'YYYY-MM-DD HH24:MI') AS "createdDate",
+      (
+        SELECT ROUND(AVG(rv.confidence_score), 2)
+        FROM REVIEW_VOTE rv
+        WHERE rv.round_id = REVIEW_ROUND.round_id
+      ) AS "roundConfidence"
     FROM REVIEW_ROUND
     WHERE round_id = :1
   `,

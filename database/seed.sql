@@ -127,6 +127,17 @@ INSERT ALL
   INTO FINAL_VERDICT (verdict_id, claim_id, verdict_label, rationale_summary, published_date, final_confidence, published_by) VALUES (3, 4, 'False', 'The startup cited a marketing figure that was not supported by independent benchmark evidence or disclosed test methodology.', TO_TIMESTAMP('2026-03-08 21:00:00', 'YYYY-MM-DD HH24:MI:SS'), 82, 5)
 SELECT 1 FROM dual;
 
+INSERT ALL
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (7, 1, 'Submitted', 'Under Review', TO_TIMESTAMP('2026-03-01 17:00:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (8, 1, 'Under Review', 'Verified', TO_TIMESTAMP('2026-03-03 18:00:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (9, 2, 'Submitted', 'Under Review', TO_TIMESTAMP('2026-03-02 18:00:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (10, 2, 'Under Review', 'Rejected', TO_TIMESTAMP('2026-03-02 21:15:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (11, 4, 'Submitted', 'Under Review', TO_TIMESTAMP('2026-03-08 16:30:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (12, 4, 'Under Review', 'Rejected', TO_TIMESTAMP('2026-03-08 21:00:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (13, 5, 'Submitted', 'Needs Evidence', TO_TIMESTAMP('2026-03-11 09:30:00', 'YYYY-MM-DD HH24:MI:SS'))
+  INTO CLAIM_STATUS_HISTORY (history_id, claim_id, previous_status, new_status, changed_at) VALUES (14, 6, 'Submitted', 'Under Review', TO_TIMESTAMP('2026-03-15 13:00:00', 'YYYY-MM-DD HH24:MI:SS'))
+SELECT 1 FROM dual;
+
 COMMIT;
 
 DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(submitter_id), 0) INTO v_target FROM SUBMITTER; SELECT SUBMITTER_SEQ.NEXTVAL INTO v_current FROM dual; IF v_target > v_current THEN EXECUTE IMMEDIATE 'ALTER SEQUENCE SUBMITTER_SEQ INCREMENT BY ' || (v_target - v_current); SELECT SUBMITTER_SEQ.NEXTVAL INTO v_current FROM dual; END IF; EXECUTE IMMEDIATE 'ALTER SEQUENCE SUBMITTER_SEQ INCREMENT BY 1'; END;
@@ -134,6 +145,8 @@ DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(submitter_id), 0
 DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(topic_id), 0) INTO v_target FROM TOPIC_CATEGORY; SELECT TOPIC_CATEGORY_SEQ.NEXTVAL INTO v_current FROM dual; IF v_target > v_current THEN EXECUTE IMMEDIATE 'ALTER SEQUENCE TOPIC_CATEGORY_SEQ INCREMENT BY ' || (v_target - v_current); SELECT TOPIC_CATEGORY_SEQ.NEXTVAL INTO v_current FROM dual; END IF; EXECUTE IMMEDIATE 'ALTER SEQUENCE TOPIC_CATEGORY_SEQ INCREMENT BY 1'; END;
 /
 DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(claim_id), 0) INTO v_target FROM CLAIM; SELECT CLAIM_SEQ.NEXTVAL INTO v_current FROM dual; IF v_target > v_current THEN EXECUTE IMMEDIATE 'ALTER SEQUENCE CLAIM_SEQ INCREMENT BY ' || (v_target - v_current); SELECT CLAIM_SEQ.NEXTVAL INTO v_current FROM dual; END IF; EXECUTE IMMEDIATE 'ALTER SEQUENCE CLAIM_SEQ INCREMENT BY 1'; END;
+/
+DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(history_id), 0) INTO v_target FROM CLAIM_STATUS_HISTORY; SELECT CLAIM_STATUS_HISTORY_SEQ.NEXTVAL INTO v_current FROM dual; IF v_target > v_current THEN EXECUTE IMMEDIATE 'ALTER SEQUENCE CLAIM_STATUS_HISTORY_SEQ INCREMENT BY ' || (v_target - v_current); SELECT CLAIM_STATUS_HISTORY_SEQ.NEXTVAL INTO v_current FROM dual; END IF; EXECUTE IMMEDIATE 'ALTER SEQUENCE CLAIM_STATUS_HISTORY_SEQ INCREMENT BY 1'; END;
 /
 DECLARE v_target NUMBER; v_current NUMBER; BEGIN SELECT NVL(MAX(source_id), 0) INTO v_target FROM SOURCE; SELECT SOURCE_SEQ.NEXTVAL INTO v_current FROM dual; IF v_target > v_current THEN EXECUTE IMMEDIATE 'ALTER SEQUENCE SOURCE_SEQ INCREMENT BY ' || (v_target - v_current); SELECT SOURCE_SEQ.NEXTVAL INTO v_current FROM dual; END IF; EXECUTE IMMEDIATE 'ALTER SEQUENCE SOURCE_SEQ INCREMENT BY 1'; END;
 /

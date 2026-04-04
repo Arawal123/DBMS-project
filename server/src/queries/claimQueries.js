@@ -4,6 +4,7 @@ export const claimQueries = {
       c.claim_id AS "claimId",
       c.title AS "title",
       TO_CHAR(c.submit_date, 'YYYY-MM-DD HH24:MI') AS "submitDate",
+      TRUNC(SYSDATE) - TRUNC(c.submit_date) AS "daysOpen",
       c.language AS "language",
       c.status AS "status",
       tc.topic_name AS "topicName",
@@ -55,6 +56,7 @@ export const claimQueries = {
       c.title AS "title",
       c.statement_text AS "statementText",
       TO_CHAR(c.submit_date, 'YYYY-MM-DD HH24:MI') AS "submitDate",
+      TRUNC(SYSDATE) - TRUNC(c.submit_date) AS "daysOpen",
       c.language AS "language",
       c.status AS "status",
       c.submitter_id AS "submitterId",
@@ -124,7 +126,12 @@ export const claimQueries = {
       rr.round_number AS "roundNumber",
       TO_CHAR(rr.created_date, 'YYYY-MM-DD HH24:MI') AS "createdDate",
       rr.round_status AS "roundStatus",
-      rr.round_notes AS "roundNotes"
+      rr.round_notes AS "roundNotes",
+      (
+        SELECT ROUND(AVG(rv.confidence_score), 2)
+        FROM REVIEW_VOTE rv
+        WHERE rv.round_id = rr.round_id
+      ) AS "roundConfidence"
     FROM REVIEW_ROUND rr
     WHERE rr.claim_id = :1
     ORDER BY rr.round_number ASC
@@ -191,6 +198,7 @@ export function buildClaimSearchQuery(filters = {}) {
         c.claim_id AS "claimId",
         c.title AS "title",
         TO_CHAR(c.submit_date, 'YYYY-MM-DD HH24:MI') AS "submitDate",
+        TRUNC(SYSDATE) - TRUNC(c.submit_date) AS "daysOpen",
         c.language AS "language",
         c.status AS "status",
         tc.topic_name AS "topicName",
